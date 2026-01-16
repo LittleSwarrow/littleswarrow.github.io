@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swallow Home Cleaning LLC</title>
+  <meta name="description" content="Swallow Home Cleaning LLC — reliable, detailed house cleaning. One-time, recurring, and move-in/move-out cleaning." />
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b33;
+      --text:#eaf0ff;
+      --muted:#b8c6ea;
+      --accent:#7aa2ff;
+      --accent2:#67e8f9;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(122,162,255,.25), transparent 60%),
+        radial-gradient(700px 450px at 90% 20%, rgba(103,232,249,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg), #060a14 85%);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: var(--shadow);
+    }
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap}
+    .navlinks a{
+      text-decoration:none; color:var(--muted);
+      padding:8px 10px; border-radius:12px;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+
+    .hero{
+      display:grid; grid-template-columns: 1.1fr .9fr;
+      gap:24px; align-items:center;
+      padding:28px 0 10px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius:999px; color:var(--muted);
+      font-size:14px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height:1.06;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:18px;
+      max-width: 60ch;
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      text-decoration:none;
+      font-weight:700;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#081021;
+      border: none;
+      box-shadow: var(--shadow);
+    }
+    .btn.secondary{background: rgba(255,255,255,.04); color:var(--text)}
+    .btn.secondary:hover{background: rgba(255,255,255,.08)}
+    .card{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .heroCard{padding:18px}
+    .heroCard h3{margin:0 0 6px}
+    .heroCard p{margin:0; color:var(--muted)}
+    .miniGrid{display:grid; gap:12px; margin-top:14px}
+    .mini{
+      padding:14px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: 16px;
+    }
+    .mini strong{display:block}
+    .mini span{color:var(--muted); font-size:14px}
+
+    section{padding:42px 0}
+    .sectionTitle{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap;
+      margin-bottom:16px;
+    }
+    .sectionTitle h2{margin:0; font-size:28px}
+    .sectionTitle p{margin:0; color:var(--muted); max-width:70ch}
+
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .service{padding:16px}
+    .service h3{margin:0 0 8px}
+    .service ul{margin:0; padding-left:18px; color:var(--muted)}
+    .service li{margin:6px 0}
+
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 900px){ .pricing{grid-template-columns:1fr} }
+    .priceCard{padding:18px; position:relative; overflow:hidden}
+    .tag{
+      position:absolute; top:14px; right:14px;
+      padding:6px 10px; border-radius:999px;
+      background: rgba(122,162,255,.18);
+      border: 1px solid rgba(122,162,255,.35);
+      color: var(--text);
+      font-size:12px; font-weight:800;
+    }
+    .priceCard h3{margin:0 0 8px}
+    .price{
+      font-size:34px; font-weight:900; margin:10px 0 8px;
+      letter-spacing:-.3px;
+    }
+    .small{color:var(--muted); font-size:14px}
+    .priceCard ul{margin:14px 0 0; padding-left:18px; color:var(--muted)}
+    .priceCard li{margin:7px 0}
+
+    .twoCol{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    @media (max-width: 900px){ .twoCol{grid-template-columns:1fr} }
+    .faq{padding:16px}
+    .faq h3{margin:0 0 8px}
+    .faq p{margin:0; color:var(--muted)}
+
+    .contact{padding:18px}
+    .contactGrid{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+    @media (max-width: 900px){ .contactGrid{grid-template-columns:1fr} }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline: none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    label{display:block; font-size:14px; color:var(--muted); margin:10px 0 6px}
+    .note{color:var(--muted); font-size:13px; margin-top:10px}
+    footer{
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 18px 0 32px;
+      font-size: 14px;
+    }
+    .pillRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .pill{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          Swallow Home Cleaning LLC<br />
+          <span style="font-weight:600; color:var(--muted); font-size:13px;">Reliable • Detailed • Respectful</span>
+        </div>
+      </div>
+
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero" id="top">
+      <div>
+        <div class="badge">✨ Professional House Cleaning • One-time & Recurring</div>
+        <h1>A spotless home, without the stress.</h1>
+        <p class="sub">
+          Swallow Home Cleaning LLC provides thorough, dependable cleaning for apartments and houses.
+          We bring the supplies (unless you prefer yours), follow a checklist, and respect your home like it’s our own.
+        </p>
+
+        <div class="ctaRow">
+          <!-- Replace the phone number -->
+          <a class="btn primary" href="tel:+8163528228">Call / Text: (816) 352-8228</a>
+          <!-- Replace the email -->
+          <a class="btn secondary" href="mailto:ren_wallow@hotmail.com">Email Us</a>
+          <a class="btn secondary" href="#pricing">See Pricing</a>
+        </div>
+
+        <div class="pillRow">
+          <div class="pill">✅ Not Insured (add if true)</div>
+          <div class="pill">✅ Supplies Included</div>
+          <div class="pill">✅ Satisfaction Focused</div>
+        </div>
+      </div>
+
+      <div class="card heroCard">
+        <h3>Quick Quote (fast estimate)</h3>
+        <p>Tell us beds/baths + type of clean. We’ll confirm after a walkthrough or photos.</p>
+
+        <div class="miniGrid">
+          <div class="mini">
+            <strong>Standard Cleaning</strong>
+            <span>Great for upkeep (weekly/biweekly/monthly)</span>
+          </div>
+          <div class="mini">
+            <strong>Deep Cleaning</strong>
+            <span>Detailed reset (first visit or seasonal)</span>
+          </div>
+          <div class="mini">
+            <strong>Move-In / Move-Out</strong>
+            <span>Empty home focus (inside cabinets + appliances)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="sectionTitle">
+        <h2>Services</h2>
+        <p>Pick the level that fits your home. Add-ons available for special requests.</p>
+      </div>
+
+      <div class="grid3">
+        <div class="card service">
+          <h3>Standard Cleaning</h3>
+          <ul>
+            <li>Kitchen wipe-down + sink + counters</li>
+            <li>Bathrooms cleaned + mirrors</li>
+            <li>Dusting + surfaces</li>
+            <li>Floors vacuumed + mopped</li>
+            <li>Trash emptied</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <h3>Deep Cleaning</h3>
+          <ul>
+            <li>All Standard items</li>
+            <li>Baseboards (as needed)</li>
+            <li>Detail dusting (vents, blinds where accessible)</li>
+            <li>Extra attention to buildup/grime</li>
+            <li>Great for first-time clients</li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <h3>Move-In / Move-Out</h3>
+          <ul>
+            <li>Inside cabinets & drawers</li>
+            <li>Inside fridge & oven (if requested)</li>
+            <li>Walls spot-clean (where possible)</li>
+            <li>Fixtures, doors, and trim detailed</li>
+            <li>Best for empty homes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="sectionTitle">
+        <h2>Pricing</h2>
+        <p>
+          These are starter prices. Final price depends on home size, condition, pets, and add-ons.
+          Send photos for a quick estimate.
+        </p>
+      </div>
+
+      <div class="pricing">
+        <div class="card priceCard">
+          <div class="tag">Most Popular</div>
+          <h3>Standard Clean</h3>
+          <div class="price">$120–$200</div>
+          <div class="small">Typical range for 1–3 bed / 1–2 bath</div>
+          <ul>
+            <li>Kitchen + bathrooms + bedrooms + common areas</li>
+            <li>Dusting, vacuum, mop</li>
+            <li>Perfect for recurring service</li>
+          </ul>
+        </div>
+
+        <div class="card priceCard">
+          <h3>Deep Clean</h3>
+          <div class="price">$200–$350</div>
+          <div class="small">Recommended for first visit or seasonal reset</div>
+          <ul>
+            <li>All Standard items</li>
+            <li>Extra detail time (buildup, baseboards)</li>
+            <li>More thorough kitchen & bath detailing</li>
+          </ul>
+        </div>
+
+        <div class="card priceCard">
+          <h3>Move-In / Move-Out</h3>
+          <div class="price">$250–$450</div>
+          <div class="small">Best for empty homes</div>
+          <ul>
+            <li>Inside cabinets & drawers</li>
+            <li>Add appliances if needed (fridge/oven)</li>
+            <li>Great for landlords & realtors</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="twoCol" style="margin-top:14px;">
+        <div class="card faq">
+          <h3>Add-ons (examples)</h3>
+          <p>
+            Inside fridge, inside oven, inside windows, laundry, dishes, pet hair removal,
+            interior walls spot cleaning, organization. (Add your exact prices here.)
+          </p>
+        </div>
+        <div class="card faq">
+          <h3>Discounts</h3>
+          <p>
+            Optional: weekly/biweekly discounts, bundle pricing, referral credits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sectionTitle">
+        <h2>About Swallow Home Cleaning LLC</h2>
+        <p>
+          Add a short story here: who you are, your values, what makes your service different.
+          Keep it friendly and local.
+        </p>
+      </div>
+
+      <div class="twoCol">
+        <div class="card faq">
+          <h3>What you can expect</h3>
+          <p>
+            Clear communication, consistent results, and respect for your space.
+            We follow a checklist and focus on the details that matter most.
+          </p>
+        </div>
+        <div class="card faq">
+          <h3>Service Area</h3>
+          <p>
+            Kansas City, MO. We prefer jobs within a <strong>30-minute drive</strong> of <strong>64152</strong>.
+  For longer trips, a <strong>trip fare may be calculated</strong>. (example: Kansas City, Overland Park, Olathe, etc.).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="sectionTitle">
+        <h2>Contact</h2>
+        <p>Request a quote. (This form uses email on your device—no backend needed.)</p>
+      </div>
+
+      <div class="card contact">
+        <form onsubmit="return sendEmail(event)">
+          <div class="contactGrid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="(555) 555-5555" />
+            </div>
+          </div>
+
+          <label for="details">What do you need cleaned?</label>
+          <textarea id="details" name="details" placeholder="Beds/baths, type of cleaning (standard/deep/move-out), preferred date/time, and any add-ons."></textarea>
+
+          <!-- Replace this email -->
+          <button class="btn primary" type="submit" style="margin-top:12px;">Request Quote</button>
+
+          <div class="note">
+            Prefer texting? Click “Call/Text” at the top.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>© <span id="year"></span> Swallow Home Cleaning LLC</div>
+        <div><a href="#top" style="color:var(--muted); text-decoration:none;">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Replace the email below with yours
+    const BUSINESS_EMAIL = "ren_wallow@hotmail.com";
+
+    function sendEmail(e){
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const details = document.getElementById("details").value.trim();
+
+      const subject = encodeURIComponent("Cleaning Quote Request - Swallow Home Cleaning LLC");
+      const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\n\nDetails:\n${details}\n`
+      );
+
+      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+      return false;
+    }
+  </script>
+</body>
+</html>
